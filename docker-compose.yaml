@@ -1,0 +1,30 @@
+services:
+    sav:
+        build:
+            context: .
+            dockerfile: Dockerfile.dev
+        volumes:
+            - .:/home/node/app
+        ports:
+            - 3000:3000
+        extra_hosts:
+            - host.docker.internal:host-gateway
+
+    db:
+        image: postgres:latest
+        restart: unless-stopped
+        volumes:
+            - postgres-data:/var/lib/postgresql/data
+            - ./.docker/postgres/user/init-user-db.sh:/docker-entrypoint-initdb.d/init-user-db.sh
+        environment:
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: postgres
+            POSTGRES_DB: postgres
+            POSTGRES_HOSTNAME: localhost
+        ports:
+            - 5432:5432
+        extra_hosts:
+            - host.docker.internal:host-gateway
+            
+volumes:
+    postgres-data:
