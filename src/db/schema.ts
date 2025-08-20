@@ -6,7 +6,7 @@ import {
     timestamp,
     unique,
     uuid,
-    varchar
+    varchar,
 } from "drizzle-orm/pg-core"
 
 export const agreements = pgTable(
@@ -23,7 +23,7 @@ export const agreements = pgTable(
             .defaultNow()
             .$onUpdate(() => new Date()),
     },
-    (t) => [unique().on(t.year, t.code)],
+    (t) => [unique().on(t.year, t.code, t.createdAt)]
 )
 
 export const services = pgTable(
@@ -44,5 +44,5 @@ export const services = pgTable(
             .defaultNow()
             .$onUpdate(() => new Date()),
     },
-    (t) => [unique().on(t.agreementId, t.name)],
+    (t) => [unique().on(t.agreementId, t.name)]
 )

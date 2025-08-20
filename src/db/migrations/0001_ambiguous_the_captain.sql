@@ -1,0 +1,2 @@
+ALTER TABLE "agreements" DROP CONSTRAINT "agreements_year_code_unique";--> statement-breakpoint
+ALTER TABLE "agreements" ADD CONSTRAINT "agreements_year_code_created_at_unique" UNIQUE("year","code","created_at");

@@ -10,9 +10,12 @@
     "drizzle:studio:dev": "dotenv -e .env.development -- drizzle-kit studio",
     "drizzle:generate:dev": "dotenv -e .env.development -- drizzle-kit generate",
     "drizzle:push:dev": "dotenv -e .env.development -- drizzle-kit push",
-    "drizzle:migrate:dev": "dotenv -e .env.development -- tsx ./src/db/migrate.ts"
+    "drizzle:migrate:dev": "dotenv -e .env.development -- tsx ./src/db/migrate.ts",
+    "test": "jest",
+    "test:e2e": "jest --runInBand --detectOpenHandles --forceExit"
   },
   "dependencies": {
+    "decimal.js": "^10.6.0",
     "dotenv": "^17.2.1",
     "drizzle-orm": "^0.44.4",
     "drizzle-zod": "^0.8.3",
@@ -20,19 +23,26 @@
     "pg": "^8.16.3",
     "react": "19.1.0",
     "react-dom": "19.1.0",
+    "uui": "^1.0.7",
+    "uuid": "^11.1.0",
     "zod": "^4.0.17"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
+    "@types/jest": "^30.0.0",
     "@types/node": "^20",
+    "@types/pg": "^8.15.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "dotenv-cli": "^10.0.0",
     "drizzle-kit": "^0.31.4",
     "eslint": "^9",
     "eslint-config-next": "15.4.7",
+    "jest": "^30.0.5",
+    "jest-environment-node": "^30.0.5",
     "tailwindcss": "^4",
+    "ts-jest": "^29.4.1",
     "tsx": "^4.20.4",
     "typescript": "^5"
   }

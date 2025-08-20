@@ -22,7 +22,8 @@
 				"esbenp.prettier-vscode",
 				"YoavBls.pretty-ts-errors",
 				"bradlc.vscode-tailwindcss",
-				"Codeium.codeium"
+				"Codeium.codeium",
+				"Orta.vscode-jest"
 			]
 		}
 	},
